@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int characterReplacement(string s, int k) {
+        int left = 0;
+        int right = 0;
+        int maxi = 0;
+        int maxFreq = 0;
+
+        vector<int> freq(26.0);
+
+        while(right < s.length()){
+            freq[s[right] - 'A']++;
+
+            maxFreq = max(maxFreq, freq[s[right] - 'A']);
+
+            int len = right - left + 1;
+
+            if(len - maxFreq > k){
+                freq[s[left] - 'A']--;
+                left++;
+            }
+            maxi = max(maxi, right - left + 1);
+            right++;
+        }
+        return maxi;
+        
+    }
+};
